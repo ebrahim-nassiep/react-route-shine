@@ -13,20 +13,33 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 
-// Providers, configs, and components from 'app' directory
-// Assuming 'app' is a sibling directory to 'src' at the project root.
-import { AuthProvider, useAuth } from "../app/src/context/AuthContext";
-import { ThemeProvider as AppThemeProvider } from "../app/src/context/ThemeContext";
-import { ToastProvider } from "../app/src/context/ToastContext";
-import { routes } from "../app/src/config/routes.config";
-
 // Lazy load public pages from 'app' directory's components
 const SplashScreen = lazy(() => import("../app/src/components/SplashScreen"));
 const SignIn = lazy(() => import("../app/src/components/SignIn"));
+const Dashboard = lazy(() => import("../app/src/components/Dashboard"));
+
+// Import contexts from app directory
+import { AuthProvider, useAuth } from "../app/src/context/AuthContext";
+import { ThemeProvider as AppThemeProvider } from "../app/src/context/ThemeContext";
+import { ToastProvider } from "../app/src/context/ToastContext";
+
+// Create some stub components for routes that don't exist yet
+const StubPage = ({ title }: { title: string }) => (
+  <div className="min-h-screen flex items-center justify-center bg-background">
+    <div className="text-center">
+      <h2 className="text-xl font-semibold text-foreground mb-2">
+        {title} Page
+      </h2>
+      <p className="text-muted-foreground">
+        This page is under construction
+      </p>
+    </div>
+  </div>
+);
 
 const queryClient = new QueryClient();
 
-// --- Helper Components (adapted from app/src/App.tsx) ---
+// --- Helper Components ---
 
 function PageLoader() {
   return (
@@ -54,7 +67,6 @@ class ErrorBoundary extends React.Component<
 
   componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
     console.error("Error caught by boundary:", error, errorInfo);
-    // You could also log the error to an error reporting service here
   }
 
   render() {
@@ -120,24 +132,55 @@ function AppRoutes() {
           }
         />
 
-        {/* Protected Routes - Generated from app/src/config/routes.config.ts */}
-        {routes.map((route) => (
-          <Route
-            key={route.path}
-            path={route.path}
-            element={
-              <ProtectedRoute>
-                <ErrorBoundary>
-                  <Suspense fallback={<PageLoader />}>
-                    <route.component />
-                  </Suspense>
-                </ErrorBoundary>
-              </ProtectedRoute>
-            }
-          />
-        ))}
+        {/* Protected Routes */}
+        <Route
+          path="/dashboard"
+          element={
+            <ProtectedRoute>
+              <ErrorBoundary>
+                <Suspense fallback={<PageLoader />}>
+                  <Dashboard />
+                </Suspense>
+              </ErrorBoundary>
+            </ProtectedRoute>
+          }
+        />
 
-        {/* 404 Route - Navigate to root as per app/src/App.tsx behavior */}
+        {/* Stub routes for other pages */}
+        <Route
+          path="/users"
+          element={
+            <ProtectedRoute>
+              <StubPage title="Users" />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/partners"
+          element={
+            <ProtectedRoute>
+              <StubPage title="Partners" />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/agents"
+          element={
+            <ProtectedRoute>
+              <StubPage title="Agents" />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/operators"
+          element={
+            <ProtectedRoute>
+              <StubPage title="Operators" />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* 404 Route */}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </Suspense>
@@ -147,13 +190,13 @@ function AppRoutes() {
 // --- Main App Component ---
 
 const App = () => (
-  <AppThemeProvider> {/* ThemeProvider from app/src/context */}
-    <AuthProvider>   {/* AuthProvider from app/src/context */}
-      <ToastProvider>{/* ToastProvider from app/src/context */}
-        <QueryClientProvider client={queryClient}> {/* Original QueryClientProvider */}
-          <TooltipProvider> {/* Original TooltipProvider */}
-            <Toaster />       {/* Original Shadcn Toaster for useToast */}
-            <Sonner />        {/* Original Shadcn Sonner for toast */}
+  <AppThemeProvider>
+    <AuthProvider>
+      <ToastProvider>
+        <QueryClientProvider client={queryClient}>
+          <TooltipProvider>
+            <Toaster />
+            <Sonner />
             <Router>
               <AppRoutes />
             </Router>
@@ -165,4 +208,3 @@ const App = () => (
 );
 
 export default App;
-

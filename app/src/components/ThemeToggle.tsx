@@ -1,37 +1,33 @@
-import { useTheme } from "@/context/ThemeContext";
-import { Button } from "@/components/ui/button";
-import { Sun, Moon } from "lucide-react";
+
+import React from 'react';
+import { Moon, Sun } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { useTheme } from '@/context/ThemeContext';
 
 interface ThemeToggleProps {
-  variant?: "default" | "ghost" | "outline";
-  size?: "default" | "sm" | "lg";
   className?: string;
+  'data-oid'?: string;
 }
 
-export default function ThemeToggle({
-  variant = "ghost",
-  size = "sm",
-  className = "",
-}: ThemeToggleProps) {
+export function ThemeToggle({ className, ...props }: ThemeToggleProps) {
   const { theme, toggleTheme } = useTheme();
 
   return (
     <Button
-      variant={variant}
-      size={size}
+      variant="outline"
+      size="icon"
       onClick={toggleTheme}
-      className={`transition-colors ${className}`}
-      title={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
-      data-oid="_c0tnht"
+      className={`transition-all duration-200 hover:bg-dashboard-surface-hover ${className || ''}`}
+      {...props}
     >
-      {theme === "light" ? (
-        <Moon className="h-3.5 w-3.5" data-oid="ev_j33b" />
+      {theme === 'light' ? (
+        <Sun className="h-4 w-4 transition-all" />
       ) : (
-        <Sun className="h-3.5 w-3.5" data-oid="1g0iam2" />
+        <Moon className="h-4 w-4 transition-all" />
       )}
-      <span className="sr-only" data-oid="mz_w-on">
-        Toggle theme
-      </span>
+      <span className="sr-only">Toggle theme</span>
     </Button>
   );
 }
+
+export default ThemeToggle;

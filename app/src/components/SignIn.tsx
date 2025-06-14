@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
@@ -13,7 +14,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { MapPin, Eye, EyeOff } from "lucide-react";
-import ThemeToggle from "@/components/ThemeToggle";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 export default function SignIn() {
   const [email, setEmail] = useState("");
@@ -126,13 +127,6 @@ export default function SignIn() {
               className="space-y-4"
               data-oid="eijpzna"
             >
-              {/* Test Credentials Info
-                <div className="bg-blue-50 dark:bg-blue-600/20 border border-blue-300 dark:border-blue-500/30 rounded-md p-3 text-sm backdrop-blur-sm">
-                 <p className="font-medium text-blue-800 dark:text-blue-300 mb-1">Test Credentials:</p>
-                 <p className="text-blue-700 dark:text-blue-200">Email: admin@uhuru.com</p>
-                 <p className="text-blue-700 dark:text-blue-200">Password: password</p>
-                </div> */}
-
               {/* Email Field */}
               <div className="space-y-2" data-oid="-vchvyr">
                 <Label
