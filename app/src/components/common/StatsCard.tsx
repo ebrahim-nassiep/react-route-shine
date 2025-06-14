@@ -18,17 +18,17 @@ export default function StatsCard({
   className = "",
 }: StatsCardProps) {
   return (
-    <Card className={`dashboard-card ${className}`}>
+    <Card className={`dashboard-card flex flex-col justify-between h-full ${className} animate-fade-in`}>
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-        <CardTitle className="text-sm font-medium text-muted-foreground">
-          {title}
-        </CardTitle>
-        <Icon className="h-4 w-4 text-muted-foreground" />
+        <CardTitle className="stat-label">{title}</CardTitle>
+        <span className="bg-dashboard-primary/10 rounded-full p-2 flex items-center justify-center">
+          <Icon className="h-6 w-6 text-dashboard-primary" />
+        </span>
       </CardHeader>
-      <CardContent>
-        <div className="text-2xl font-bold">{value}</div>
+      <CardContent className="pt-2">
+        <div className="stat-number">{value}</div>
         {subtitle && (
-          <p className="text-xs text-muted-foreground">{subtitle}</p>
+          <p className="text-xs font-medium text-muted-foreground mt-1">{subtitle}</p>
         )}
       </CardContent>
     </Card>

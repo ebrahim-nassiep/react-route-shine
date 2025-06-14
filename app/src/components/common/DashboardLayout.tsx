@@ -24,7 +24,7 @@ export default function DashboardLayout({
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-gradient-to-br from-dashboard-secondary/80 via-background to-dashboard-surface dark:from-dashboard-secondary dark:to-dashboard-surface bg-fixed">
       {/* Sidebar */}
       <Sidebar
         isCollapsed={sidebarCollapsed}
@@ -38,19 +38,19 @@ export default function DashboardLayout({
         }`}
       >
         {/* Header */}
-        <header className="sticky top-0 bg-background/95 border-b backdrop-blur-sm px-6 py-4 shadow-sm z-30">
-          <div className="flex items-center justify-between">
+        <header className="sticky top-0 z-30 px-8 py-6 bg-background/80 dark:bg-dashboard-surface/90 border-b border-border backdrop-blur-md shadow-[0_1px_24px_0_rgba(43,77,150,0.04)]">
+          <div className="flex flex-col gap-1 md:gap-2 md:flex-row md:items-center md:justify-between">
             <div>
-              <h1 className="text-2xl font-bold text-foreground">
+              <h1 className="text-3xl font-extrabold tracking-tight md:text-3xl text-dashboard-primary mb-0">
                 {title}
               </h1>
               {subtitle && (
-                <p className="text-muted-foreground">
+                <p className="text-base md:text-lg text-muted-foreground font-semibold">
                   {subtitle}
                 </p>
               )}
             </div>
-            <div className="flex items-center space-x-3">
+            <div className="flex items-center gap-4 mt-3 md:mt-0">
               {headerActions}
               <ThemeToggle />
             </div>
@@ -58,7 +58,7 @@ export default function DashboardLayout({
         </header>
 
         {/* Main Content */}
-        <main className="flex-1 p-6">
+        <main className="flex-1 px-5 py-8 md:p-10 max-w-[1600px] w-full mx-auto animate-fade-in">
           {children}
         </main>
       </div>

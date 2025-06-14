@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { dashboardService } from "@/services/dashboardService";
 import { useToast } from "@/context/ToastContext";
@@ -33,8 +32,8 @@ export default function Dashboard() {
   if (loading) {
     return (
       <DashboardLayout title="Dashboard" subtitle="Welcome back!">
-        <div className="flex items-center justify-center h-64">
-          <Loader2 className="h-8 w-8 animate-spin" />
+        <div className="flex items-center justify-center h-80">
+          <Loader2 className="h-10 w-10 animate-spin text-dashboard-primary" />
         </div>
       </DashboardLayout>
     );
@@ -50,9 +49,9 @@ export default function Dashboard() {
         </Button>
       }
     >
-      <div className="space-y-8">
+      <div className="space-y-12">
         {/* Stats Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7 md:gap-10">
           <StatsCard
             title="Total Partners"
             value={stats?.totalPartners?.toString() || "0"}
@@ -80,11 +79,11 @@ export default function Dashboard() {
         </div>
 
         {/* Revenue by Product Category */}
-        <div>
-          <h2 className="text-xl font-semibold text-foreground mb-6">
+        <section>
+          <h2 className="text-2xl md:text-2xl font-bold text-dashboard-primary mb-6 tracking-tight">
             Revenue by Product Category
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7 md:gap-10">
             {[
               "Activities & Extras",
               "Chauffeur Drive Services", 
@@ -95,27 +94,25 @@ export default function Dashboard() {
               "Private Transfer Services",
               "Vehicle and Guide Charter"
             ].map((category) => (
-              <Card key={category} className="dashboard-card">
+              <Card key={category} className="dashboard-card flex flex-col justify-between h-full animate-fade-in">
                 <CardHeader className="pb-2">
-                  <CardTitle className="text-sm font-medium text-muted-foreground">
-                    {category}
-                  </CardTitle>
+                  <CardTitle className="stat-label">{category}</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <div className="text-2xl font-bold">R0.00</div>
+                  <div className="revenue-amount">R0.00</div>
                   <p className="text-xs text-muted-foreground">$0.00</p>
                 </CardContent>
               </Card>
             ))}
           </div>
-        </div>
+        </section>
 
         {/* Revenue by Region */}
-        <div>
-          <h2 className="text-xl font-semibold text-foreground mb-6">
+        <section>
+          <h2 className="text-2xl md:text-2xl font-bold text-dashboard-primary mb-6 tracking-tight">
             Revenue by Region
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7 md:gap-10">
             {[
               { name: "Cape Town", amount: "R8,385.00" },
               { name: "Durban", amount: "R24,995.00" },
@@ -129,19 +126,17 @@ export default function Dashboard() {
               { name: "Victoria Falls", amount: "R11,077.00" },
               { name: "Windhoek", amount: "R14,775.00" }
             ].map((region) => (
-              <Card key={region.name} className="dashboard-card">
+              <Card key={region.name} className="dashboard-card flex flex-col justify-between h-full animate-fade-in">
                 <CardHeader className="pb-2">
-                  <CardTitle className="text-sm font-medium text-muted-foreground">
-                    {region.name}
-                  </CardTitle>
+                  <CardTitle className="stat-label">{region.name}</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <div className="text-2xl font-bold">{region.amount}</div>
+                  <div className="revenue-amount">{region.amount}</div>
                 </CardContent>
               </Card>
             ))}
           </div>
-        </div>
+        </section>
       </div>
     </DashboardLayout>
   );
