@@ -1,3 +1,4 @@
+
 import {
   BrowserRouter as Router,
   Routes,
@@ -20,11 +21,11 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
 
   if (loading) {
     return (
-      <div
-        className="min-h-screen flex items-center justify-center"
-        data-oid="1np2m60"
-      >
-        Loading...
+      <div className="min-h-screen flex items-center justify-center bg-background">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto"></div>
+          <p className="mt-4 text-muted-foreground">Loading...</p>
+        </div>
       </div>
     );
   }
@@ -32,7 +33,7 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
   return isAuthenticated ? (
     <>{children}</>
   ) : (
-    <Navigate to="/signin" replace data-oid="0itsai8" />
+    <Navigate to="/signin" replace />
   );
 }
 
@@ -42,11 +43,11 @@ function PublicRoute({ children }: { children: React.ReactNode }) {
 
   if (loading) {
     return (
-      <div
-        className="min-h-screen flex items-center justify-center"
-        data-oid="a2gut1t"
-      >
-        Loading...
+      <div className="min-h-screen flex items-center justify-center bg-background">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto"></div>
+          <p className="mt-4 text-muted-foreground">Loading...</p>
+        </div>
       </div>
     );
   }
@@ -54,28 +55,17 @@ function PublicRoute({ children }: { children: React.ReactNode }) {
   return !isAuthenticated ? (
     <>{children}</>
   ) : (
-    <Navigate to="/dashboard" replace data-oid="c-_-kvk" />
+    <Navigate to="/dashboard" replace />
   );
 }
 
 // Loading component
 function PageLoader() {
   return (
-    <div
-      className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-900"
-      data-oid="cle8zfr"
-    >
-      <div className="text-center" data-oid="h_d.q.a">
-        <div
-          className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"
-          data-oid="aa7gg9t"
-        ></div>
-        <p
-          className="mt-4 text-slate-600 dark:text-gray-400"
-          data-oid="a89enxe"
-        >
-          Loading...
-        </p>
+    <div className="min-h-screen flex items-center justify-center bg-background">
+      <div className="text-center">
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto"></div>
+        <p className="mt-4 text-muted-foreground">Loading...</p>
       </div>
     </div>
   );
@@ -102,18 +92,12 @@ class ErrorBoundary extends React.Component<
   render() {
     if (this.state.hasError) {
       return (
-        <div
-          className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-900"
-          data-oid="b09x.8o"
-        >
-          <div className="text-center" data-oid="myo9m30">
-            <h2
-              className="text-xl font-semibold text-slate-900 dark:text-white mb-2"
-              data-oid="p1-kk.q"
-            >
+        <div className="min-h-screen flex items-center justify-center bg-background">
+          <div className="text-center">
+            <h2 className="text-xl font-semibold text-foreground mb-2">
               Something went wrong
             </h2>
-            <p className="text-slate-600 dark:text-gray-400" data-oid="db:p:rl">
+            <p className="text-muted-foreground">
               Please refresh the page to try again.
             </p>
           </div>
@@ -127,27 +111,25 @@ class ErrorBoundary extends React.Component<
 
 function AppRoutes() {
   return (
-    <Suspense fallback={<PageLoader data-oid="q85qxkx" />} data-oid=".s.vdx4">
-      <Routes data-oid="jvizr5x">
+    <Suspense fallback={<PageLoader />}>
+      <Routes>
         {/* Public Routes */}
         <Route
           path="/"
           element={
-            <PublicRoute data-oid="tff5l29">
-              <SplashScreen data-oid="n2.8uc0" />
+            <PublicRoute>
+              <SplashScreen />
             </PublicRoute>
           }
-          data-oid="y77qiru"
         />
 
         <Route
           path="/signin"
           element={
-            <PublicRoute data-oid="ryei406">
-              <SignIn data-oid="qo7qzy9" />
+            <PublicRoute>
+              <SignIn />
             </PublicRoute>
           }
-          data-oid="2hb8whw"
         />
 
         {/* Protected Routes - Generated from config */}
@@ -156,26 +138,21 @@ function AppRoutes() {
             key={route.path}
             path={route.path}
             element={
-              <ProtectedRoute data-oid="f2ehd-y">
-                <ErrorBoundary data-oid="xz5jcyj">
-                  <Suspense
-                    fallback={<PageLoader data-oid="hbnoxln" />}
-                    data-oid="5zqn.j0"
-                  >
-                    <route.component data-oid="0-b0od7" />
+              <ProtectedRoute>
+                <ErrorBoundary>
+                  <Suspense fallback={<PageLoader />}>
+                    <route.component />
                   </Suspense>
                 </ErrorBoundary>
               </ProtectedRoute>
             }
-            data-oid="i84.:o3"
           />
         ))}
 
         {/* 404 Route */}
         <Route
           path="*"
-          element={<Navigate to="/" replace data-oid="q_bby1f" />}
-          data-oid="xfj6mmq"
+          element={<Navigate to="/" replace />}
         />
       </Routes>
     </Suspense>
@@ -184,11 +161,11 @@ function AppRoutes() {
 
 function App() {
   return (
-    <ThemeProvider data-oid="q7el64n">
-      <AuthProvider data-oid=".temfwm">
-        <ToastProvider data-oid="9pemrif">
-          <Router data-oid="lo:n3at">
-            <AppRoutes data-oid="u8yk8ze" />
+    <ThemeProvider>
+      <AuthProvider>
+        <ToastProvider>
+          <Router>
+            <AppRoutes />
           </Router>
         </ToastProvider>
       </AuthProvider>
