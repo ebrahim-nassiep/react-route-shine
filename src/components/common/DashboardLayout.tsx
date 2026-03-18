@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { ReactNode } from "react";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { ShaderAnimation } from "@/components/ui/shader-lines";
+import Sidebar from "@/components/Sidebar";
 
 interface DashboardLayoutProps {
   children: ReactNode;
@@ -16,6 +17,8 @@ export default function DashboardLayout({
   subtitle,
   headerActions,
 }: DashboardLayoutProps) {
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+
   return (
     <div className="min-h-screen relative overflow-hidden">
       {/* Shader Background */}
@@ -24,8 +27,11 @@ export default function DashboardLayout({
         <div className="absolute inset-0 bg-background/80 dark:bg-background/70 backdrop-blur-sm" />
       </div>
 
+      {/* Sidebar */}
+      <Sidebar isCollapsed={sidebarCollapsed} onToggle={() => setSidebarCollapsed(!sidebarCollapsed)} />
+
       {/* Main Content */}
-      <div className="relative z-10 flex flex-col min-h-screen">
+      <div className={`relative z-10 flex flex-col min-h-screen transition-all duration-300 ${sidebarCollapsed ? "ml-16" : "ml-60"}`}>
         {/* Header */}
         <header className="sticky top-0 z-30 px-8 py-6 bg-background/60 dark:bg-background/50 border-b border-border backdrop-blur-md">
           <div className="flex flex-col gap-1 md:gap-2 md:flex-row md:items-center md:justify-between max-w-[1600px] mx-auto w-full">
