@@ -19,7 +19,7 @@ export default function DashboardLayout({
   return (
     <div className="min-h-screen relative overflow-hidden">
       {/* Shader Background */}
-      <div className="fixed inset-0 z-0">
+      <div className="fixed inset-0 z-0 pointer-events-none">
         <ShaderAnimation />
         <div className="absolute inset-0 bg-background/80 dark:bg-background/70 backdrop-blur-sm" />
       </div>
