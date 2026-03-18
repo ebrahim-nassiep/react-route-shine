@@ -1,10 +1,12 @@
-
-import React from 'react';
 import { Moon, Sun } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { useTheme } from '@/contexts/ThemeContext';
+import { useTheme } from '@/context/ThemeContext';
 
-export function ThemeToggle() {
+interface ThemeToggleProps {
+  className?: string;
+}
+
+export function ThemeToggle({ className, ...props }: ThemeToggleProps) {
   const { theme, toggleTheme } = useTheme();
 
   return (
@@ -12,7 +14,8 @@ export function ThemeToggle() {
       variant="outline"
       size="icon"
       onClick={toggleTheme}
-      className="transition-all duration-200 hover:bg-dashboard-surface-hover"
+      className={`transition-all duration-200 ${className || ''}`}
+      {...props}
     >
       {theme === 'light' ? (
         <Sun className="h-4 w-4 transition-all" />
@@ -23,3 +26,5 @@ export function ThemeToggle() {
     </Button>
   );
 }
+
+export default ThemeToggle;
